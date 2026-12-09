@@ -74,6 +74,12 @@ figcaption b{color:var(--ink)}
   body{background:#fff} .deck{padding:0;gap:0;max-width:none} .nav{display:none}
   .frame{break-after:page} .slide{border-radius:0;box-shadow:none;height:100vh;width:100vw;aspect-ratio:auto}
 }
+.sum{border-collapse:collapse;width:100%;font-size:1.05em;line-height:1.55}
+.sum th,.sum td{border-bottom:1px solid var(--line);padding:.75em .7em;text-align:left;vertical-align:top}
+.sum th{background:#f5f6f8;color:var(--head)}
+.sum td:first-child{font-weight:700;white-space:nowrap;color:var(--head)}
+.sumwrap{padding:.8em 1.4em;overflow:auto}
+@media (max-width:820px){.sum td:first-child{white-space:normal}}
 </style>
 </head>
 <body>
@@ -239,7 +245,7 @@ function fig(f,i){
 }
 document.getElementById("deck").innerHTML=SLIDES.map((d,n)=>`
 <div class="frame"><section class="slide" id="s${n+1}" aria-label="슬라이드 ${n+1}">
-  <div class="hd"><span class="no">${n+1} / ${SLIDES.length}</span><b>${esc(d.en)}</b><span class="sep">/</span>${esc(d.ko)}<span class="sep">/</span>${esc(d.author)}<span class="sep">/</span>${esc(d.aff)}</div>
+  <div class="hd"><span class="no">${n+1} / ${SLIDES.length+1}</span><b>${esc(d.en)}</b><span class="sep">/</span>${esc(d.ko)}<span class="sep">/</span>${esc(d.author)}<span class="sep">/</span>${esc(d.aff)}</div>
   <div class="body">
     <div class="txt">
       <p class="t0">□ 제목 : ${esc(d.title)}</p>
@@ -251,8 +257,14 @@ document.getElementById("deck").innerHTML=SLIDES.map((d,n)=>`
     <div class="figs">${d.figs.map(fig).join("")}</div>
   </div>
   <div class="plan"><p class="t0">□ 향후 계획</p>${d.plan.map(t=>`<p>- ${esc(t)}</p>`).join("")}</div>
-</section></div>`).join("");
-let cur=0;const go=k=>{cur=Math.max(0,Math.min(SLIDES.length-1,k));document.getElementById("s"+(cur+1)).scrollIntoView({behavior:"smooth",block:"center"});};
+</section></div>`).join("")+`
+<div class="frame"><section class="slide" id="s${SLIDES.length+1}" aria-label="회사 적용 포인트 종합" style="grid-template-rows:auto 1fr">
+  <div class="hd"><span class="no">${SLIDES.length+1} / ${SLIDES.length+1}</span><b>회사 적용 포인트 종합</b><span class="sep">/</span>디스플레이 측정·화질 평가·AI 적용 관점</div>
+  <div class="sumwrap"><table class="sum"><thead><tr><th>자료</th><th>적용 포인트</th></tr></thead><tbody>
+  ${SLIDES.map(d=>`<tr><td>${esc(d.tech)}</td><td>${d.plan.map(x=>`- ${esc(x)}`).join("<br>")}</td></tr>`).join("")}
+  </tbody></table></div>
+</section></div>`;
+let cur=0;const go=k=>{cur=Math.max(0,Math.min(SLIDES.length,k));document.getElementById("s"+(cur+1)).scrollIntoView({behavior:"smooth",block:"center"});};
 document.getElementById("prev").onclick=()=>go(cur-1);document.getElementById("next").onclick=()=>go(cur+1);
 addEventListener("keydown",e=>{if(["ArrowRight","PageDown"].includes(e.key))go(cur+1);if(["ArrowLeft","PageUp"].includes(e.key))go(cur-1);});
 </script>
