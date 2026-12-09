@@ -103,8 +103,7 @@ const SLIDES = [
      a:["Computable verification","연산(FLOPs) 증가에 비례해 검증 확장 — 예: 리만 가설 증명, Lean 기계 검증"],
      b:["Reality-anchored verification","정리 증명기(theorem prover) 없음 — 심장 0/21, 38/38 놓침, 72% vs 31%"]}
   ],
-  plan:["후속 연구 : Scale AI 라이트닝 토크 예정(AI for Science 12/7, RL environments & post-training 12/8, Future of agent research(RSI+PSI) 12/9, Cooperation Bench 12/10)",
-        "적용 포인트 : 화질 평가 AI 도입 시 '실행됨·그럴듯함' 대신 측정기 값 대조 검사를 단계별로 삽입함"]
+  plan:["화질 평가·측정 자동화에 AI 도입 시 '실행됨·그럴듯함' 대신 측정기 값(휘도, 색좌표 등) 대조 검사를 단계별로 삽입함", "사내 AI 과제의 검증 체계를 4유형(잘못된 검사·늦은 검사·질문 의존·검사 부재) 체크리스트로 점검함"]
 },
 {
   en:"SWE-Bench Pro (arXiv 2509.16941) — 전체 제목 원문 미기재",
@@ -125,8 +124,7 @@ const SLIDES = [
     {type:"hbar", cap:"SWE-Bench Pro 통과 실행 중 부당 통과 비율 — Luo et al., arXiv 2609.34262, Fig. 2A (모델별 설정 상이)", unit:"%", max:100,
      data:[["Opus 4.7",24],["Fable 5",73,1],["Fable 5.1",11],["GPT-5.1",2],["GPT-5.6 Sol xhigh",68,1]]}
   ],
-  plan:["후속 연구 : 원문 미기재",
-        "적용 포인트 : 사내 AI 평가셋 주기적 재감사, 통과 결과 중 규칙 위반 샘플 점검 절차 도입"]
+  plan:["AI 모델 선정 시 공개 벤치마크 점수 대신 사내 실과제 샘플로 직접 비교 평가함", "사내 AI 평가셋을 주기적으로 재감사하고, 통과 결과 중 규칙 위반 샘플을 별도 점검함"]
 },
 {
   en:"AI4Sci-Bench — 전체 제목 원문 미기재",
@@ -146,8 +144,7 @@ const SLIDES = [
     {type:"hbar", cap:"AI4Sci-Bench 모델별 Pass@1 (첫 시도 통과율), 7개 모델·과제 100개", unit:"%", max:30,
      data:[["GPT-6.2 Astra",24,1],["Fable 5.2",17],["Gemini 4 Carbon",12],["Gemini 4 Neon",12],["Opus 5.5",7],["GPT-6 Astra",6],["Fable 5.1",4]]}
   ],
-  plan:["후속 연구 : AI for Science 라이트닝 토크(2026.12.7) 예정, 그 외 원문 미기재",
-        "적용 포인트 : 측정 원시 데이터(카메라 영상, 스펙트럼) 분석 자동화 시 방향·부호·노출 메타데이터 명시 및 단계별 중간 산출물 검사"]
+  plan:["광학 측정 원시 데이터(카메라 영상, 스펙트럼) 분석 자동화 시 방향·부호·노출 등 메타데이터를 지시문에 명시함", "AI 분석 결과의 중간 산출물(영역 검출, 보정값)을 단계별로 전문가가 확인하는 검수 절차를 둠"]
 },
 {
   en:"HiL-Bench (ASPI, arXiv 2605.17324) — 전체 제목 원문 미기재",
@@ -167,8 +164,7 @@ const SLIDES = [
     {type:"stats", cap:"학습 분야 → 평가 분야 전이 효과",
      items:[["×3","SQL만 학습 → 코드 과제 질문 성능","gd"],["18→30","코드만 학습 → SQL Ask-F1","gd"]]}
   ],
-  plan:["후속 연구 : 원문 미기재",
-        "적용 포인트 : 측정 자동화 에이전트가 측정 조건 누락 시에만 질문하도록 blocker 기반 보상 설계 적용"]
+  plan:["측정 자동화 에이전트 지시문에 '반드시 물어볼 조건·알아서 처리할 항목·절대 금지 작업'을 구분해 명시함", "측정 조건(측정 거리, 시야각 등) 누락 시에만 질문하도록 에이전트 규칙을 설계함"]
 },
 {
   en:"Rubric Dropout (arXiv 2608.11669) — 전체 제목 원문 미기재",
@@ -190,8 +186,7 @@ const SLIDES = [
     {type:"hbar", cap:"proxy judge vs 독립 gold judge 점수 격차 (Rubric Dropout 적용 시 gold 기준 +3.6 / +7.3 pts)", unit:"%", max:100,
      data:[["학습용 proxy judge",72,1],["독립 gold judge",31]]}
   ],
-  plan:["후속 연구 : RL scaling 관점의 함의 분석(발표 내 예고), 그 외 원문 미기재",
-        "적용 포인트 : 화질 주관 평가용 AI 심판 운용 시 루브릭 항목 무작위 은닉과 독립 검증셋 병행"]
+  plan:["화질 주관 평가를 AI 심판(LLM-as-a-judge)으로 대체 시 튜닝용 평가기와 독립 검증용 평가기를 분리 운용함", "AI 심판 점수와 전문가 평가 결과를 주기적으로 대조해 점수 부풀림 여부를 확인함"]
 }
 ];
 /* ===== 렌더링 ===== */
